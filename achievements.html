@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yutuqlar — Sherzod Zinatdinov </title>
+  <meta name="description" content="Sherzod Zinatdinov sertifikatlar">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="achievements-style.css">
+</head>
+<body id="achievements-page">
+
+  <!-- Animated canvas background (stark-tech) -->
+  <canvas id="starkCanvas" class="stark-canvas" aria-hidden="true"></canvas>
+
+  <!-- Improved sticky header / menu -->
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Home">Sherzod Zinatdinov</a>
+
+      <nav class="site-nav" role="navigation" aria-label="Sayt navigatsiyasi">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#main">Yutuqlar</a></li>
+          <li><a class="nav-link" href="index.html">Bosh sahifa</a></li>
+          
+          
+        </ul>
+
+        <!-- mobile hamburger -->
+        <button id="hamburger" aria-label="Menu" aria-expanded="false" class="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- mobile drawer -->
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="#main" class="mobile-item">Yutuqlar</a>
+      <a href="index.html" class="mobile-item">Uy sahifa</a>
+      <a href="portfolio.html" class="mobile-item">Portfolio</a>
+      <a href="contact.html" class="mobile-item">Bog'lanish</a>
+    </div>
+  </header>
+
+  <main class="wrap main-grid" id="main" role="main">
+    <!-- Left column: cards (no images shown) -->
+    <section class="feed" aria-label="Sertifikatlar">
+      <div class="feed-intro glass">
+        <h1>Rasmiy sertifikatlar
+
+          
+        </h1>
+        <p class="lead"></p>
+      </div>
+
+      <!-- Card: Matematika -->
+      <article class="card glass" id="cert-math" tabindex="0"
+               data-cert-src="/mnt/data/matem A.JPG"
+               aria-labelledby="math-title">
+        <div class="card-body">
+          <div class="card-head">
+            <h2 id="math-title">Matematika — <span class="label-accent">A</span></h2>
+            <div class="meta-pill">Sertifikat: <strong>UZ25 405153</strong></div>
+          </div>
+
+          <p class="desc"><code class="path"></code></p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Umumiy ball</div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                <div class="progress-inner math-fill" id="mathFill" style="width:0"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-foot">
+            <small class="muted"></small>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: Fizika -->
+      <article class="card glass" id="cert-phys" tabindex="0"
+               data-cert-src="/mnt/data/fizika C+.JPG"
+               aria-labelledby="phys-title">
+        <div class="card-body">
+          <div class="card-head">
+            <h2 id="phys-title">Fizika — <span class="label-soft">C+</span></h2>
+            <div class="meta-pill">Sertifikat: <strong>UZ25 350296</strong></div>
+          </div>
+
+          <p class="desc"> <code class="path"></code></p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-num">79.4%</div>
+              <div class="stat-label">Umumiy ball</div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="79.4">
+                <div class="progress-inner phys-fill" id="physFill" style="width:0"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-foot">
+            <small class="muted"></small>
+          </div>
+        </div>
+      </article>
+
+      
+        
+      </div>
+    </section>
+
+    <!-- Right column: sidebar -->
+    <aside class="sidebar glass" aria-label="Tafsilotlar">
+      <div class="side-head">
+        <h3>Boshqa</h3>
+        <p class="muted">Qo‘shimcha ma'lumotlar.</p>
+      </div>
+
+      <ul class="facts">
+        <li><strong></strong> </li>
+        <li><strong></strong> </li>
+        <li><strong></strong> </li>
+        <li><strong>Oxirgi yangilandi:</strong> <span id="updatedDate"></span></li>
+      </ul>
+
+      <hr>
+
+      
+        
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Zinatdinov Sherzod - Cyber University</p>
+    </div>
+  </footer>
+
+  <!-- Small JS: progress persistence, header mobile toggle, improved canvas (kept optimized) -->
+  <script>
+    // Set year and date
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('updatedDate').textContent = new Date().toLocaleDateString();
+
+    // Persistent progress values (animated once)
+    (function(){
+      const PROGRESS = { math: 100, phys: 79.4 };
+      const mathFill = document.getElementById('mathFill');
+      const physFill = document.getElementById('physFill');
+      // trigger with slight delay to show animation
+      setTimeout(()=> {
+        mathFill.style.width = PROGRESS.math + '%';
+        mathFill.setAttribute('aria-valuenow', String(PROGRESS.math));
+        physFill.style.width = PROGRESS.phys + '%';
+        physFill.setAttribute('aria-valuenow', String(PROGRESS.phys));
+      }, 160);
+    })();
+
+    // mobile menu toggle
+    (function(){
+      const hamb = document.getElementById('hamburger');
+      const mobile = document.getElementById('mobileMenu');
+      hamb.addEventListener('click', ()=> {
+        const open = hamb.getAttribute('aria-expanded') === 'true';
+        hamb.setAttribute('aria-expanded', String(!open));
+        mobile.setAttribute('aria-hidden', String(open));
+        mobile.style.display = open ? 'none' : 'block';
+      });
+      // close on nav item click
+      mobile.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> { mobile.style.display='none'; hamb.setAttribute('aria-expanded','false'); mobile.setAttribute('aria-hidden','true'); }));
+      // close on resize if desktop
+      window.addEventListener('resize', ()=> { if(window.innerWidth>980){ mobile.style.display='none'; hamb.setAttribute('aria-expanded','false'); mobile.setAttribute('aria-hidden','true'); } });
+    })();
+
+    // STARK canvas animation (optimized)
+    (function(){
+      const canvas = document.getElementById('starkCanvas');
+      if(!canvas) return;
+      const ctx = canvas.getContext('2d', {alpha:true});
+      let DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      function resize(){
+        DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        canvas.width = Math.floor(innerWidth * DPR);
+        canvas.height = Math.floor(innerHeight * DPR);
+        canvas.style.width = innerWidth + 'px';
+        canvas.style.height = innerHeight + 'px';
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // particles + grid + scanline (improved details)
+      const particles = [];
+      const PCOUNT = Math.max(18, Math.floor((innerWidth*innerHeight)/280000));
+      function rand(min,max){ return Math.random()*(max-min)+min; }
+      for(let i=0;i<PCOUNT;i++){
+        particles.push({ x: rand(0,innerWidth), y: rand(0,innerHeight), vx: rand(-0.25,0.25), vy: rand(-0.18,0.18), r: rand(0.8,3.6), t: rand(0,Math.PI*2) });
+      }
+
+      let last = performance.now();
+      function frame(now){
+        const dt = Math.min(40, now - last); last = now;
+        ctx.clearRect(0,0,innerWidth,innerHeight);
+
+        // backdrop gradient + faint noise texture (drawn with alpha)
+        const g = ctx.createLinearGradient(0,0,innerWidth,innerHeight);
+        g.addColorStop(0, 'rgba(2,6,12,0.46)');
+        g.addColorStop(1, 'rgba(6,14,26,0.58)');
+        ctx.fillStyle = g; ctx.fillRect(0,0,innerWidth,innerHeight);
+
+        // subtle rotating grid for depth
+        ctx.save();
+        ctx.globalAlpha = 0.04;
+        ctx.strokeStyle = '#7afcff';
+        ctx.lineWidth = 1;
+        const spacing = 88;
+        const offset = Math.sin(now*0.00018)*20;
+        for(let x=-spacing;x<innerWidth+spacing;x+=spacing){ ctx.beginPath(); ctx.moveTo(x+(offset*0.18),0); ctx.lineTo(x-(offset*0.18),innerHeight); ctx.stroke(); }
+        for(let y=-spacing;y<innerHeight+spacing;y+=spacing){ ctx.beginPath(); ctx.moveTo(0,y+(offset*0.12)); ctx.lineTo(innerWidth,y-(offset*0.12)); ctx.stroke(); }
+        ctx.restore();
+
+        // update particles with slight orbital motion
+        for(const p of particles){
+          p.t += 0.004;
+          p.x += p.vx + Math.sin(p.t)*0.02;
+          p.y += p.vy + Math.cos(p.t)*0.02;
+          if(p.x < -40) p.x = innerWidth + 40;
+          if(p.x > innerWidth + 40) p.x = -40;
+          if(p.y < -40) p.y = innerHeight + 40;
+          if(p.y > innerHeight + 40) p.y = -40;
+        }
+
+        // connections & glows
+        for(let i=0;i<particles.length;i++){
+          const a = particles[i];
+          // glow
+          const gr = ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,a.r*8);
+          gr.addColorStop(0, 'rgba(122,252,255,0.12)');
+          gr.addColorStop(0.6, 'rgba(107,107,255,0.03)');
+          gr.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(a.x,a.y,a.r*6,0,Math.PI*2); ctx.fill();
+
+          for(let j=i+1;j<particles.length;j++){
+            const b = particles[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const d = Math.hypot(dx,dy);
+            if(d < 160){
+              const alpha = (1 - d/160) * 0.55 * (0.9 - (d/160)*0.2);
+              ctx.strokeStyle = `rgba(122,252,255,${alpha.toFixed(3)})`;
+              ctx.lineWidth = Math.max(0.2, (1 - d/160)*1.1);
+              const mx = (a.x + b.x)/2 + (b.y - a.y)*0.04;
+              const my = (a.y + b.y)/2 + (a.x - b.x)*0.04;
+              ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.quadraticCurveTo(mx,my,b.x,b.y); ctx.stroke();
+            }
+          }
+        }
+
+        // scanning band
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const t = now * 0.0008;
+        const scanY = innerHeight * 0.12 + Math.sin(t * 1.6) * 46;
+        ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(innerWidth, scanY + Math.cos(t * 1.3) * 24);
+        ctx.strokeStyle = 'rgba(107,107,255,0.02)'; ctx.lineWidth = 160; ctx.stroke();
+        ctx.restore();
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

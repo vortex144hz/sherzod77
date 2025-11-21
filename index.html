@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sherzod Zinatdinov — Portfolio (Premium)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SVG filters (glow) -->
+  <svg class="svg-filters" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0">
+    <defs>
+      <filter id="glowFast"><feGaussianBlur stdDeviation="6" result="b1"/><feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glowSoft"><feGaussianBlur stdDeviation="14" result="b2"/><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+  </svg>
+
+  <!-- Premium animated canvas background -->
+  <canvas id="tech-canvas" class="tech-canvas" aria-hidden="true"></canvas>
+
+  <header class="top" role="banner">
+    <div class="container top-inner">
+      <a class="brand" href="#home" aria-label="Sherzod Zinatdinov — Home">Sherzod Z.</a>
+
+      <nav class="nav" id="nav" aria-label="Asosiy navigatsiya">
+        <a href="#about">Men haqimda</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="achievements.html">Yutuqlar</a>
+        <a href="#contact">Bog'lanish</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="prefsBtn" class="btn ghost small" aria-haspopup="true" aria-expanded="false" title="Sozlamalar">⚙</button>
+        
+      </div>
+    </div>
+
+    <!-- Preferences popover (theme + speed) -->
+    <div id="prefs" class="prefs" aria-hidden="true" role="menu" aria-label="Sozlamalar">
+      <div class="prefs-row">
+        <label class="prefs-label">Rang palitrasi:</label>
+        <div class="palette" role="list">
+          <button class="pal active" data-pal="default" title="Default" aria-label="Default palette"></button>
+          <button class="pal" data-pal="warm" title="Issiq" aria-label="Warm palette"></button>
+          <button class="pal" data-pal="cold" title="Sovuq" aria-label="Cold palette"></button>
+        </div>
+      </div>
+      <div class="prefs-row">
+        <label for="speedRange" class="prefs-label">Animatsiya tezligi</label>
+        <input id="speedRange" class="speed" type="range" min="40" max="1200" step="20" value="420" />
+        <small class="muted"></small>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container" id="home" aria-label="Hero">
+      <div class="hero-left">
+        <h1 class="neon-title">Zinatdinov <span class="accent">Sherzod</span></h1>
+        <p class="lead">Cyber University — Dasturiy injiniring • <strong>B guruh</strong></p>
+      
+
+        <div class="hero-ctas">
+          <a class="btn primary" href="achievements.html">Yutuqlarim</a>
+          <a class="btn ghost" href="#portfolio">Portfolio</a>
+        </div>
+
+        <div class="stat-row" aria-hidden="true">
+          <div class="stat"><div class="stat-num">SWE</div><div class="stat-label"></div></div>
+          <div class="stat"><div class="stat-num">25</div><div class="stat-label"></div></div>
+          <div class="stat"><div class="stat-num">102</div><div class="stat-label"></div></div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Profile card">
+        <div class="card-halo" aria-hidden="true"></div>
+        <div class="card-content">
+          <svg class="avatar" width="84" height="84" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="avGrad" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#6b6bff"/></linearGradient></defs>
+            <image href="avatar.jpg" width="100" height="100" clip-path="inset(0 round 18)" />
+
+          </svg>
+
+          <h3>Sherzod Zinatdinov</h3>
+          <p class="muted">Mobilograf • Talaba — Cyber University</p>
+
+          
+          <div class="card-actions">
+            <a class="btn small" href="#contact">Bog'lanish</a>
+            <a class="btn small ghost" href="achievements.html">Yutuqlar</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container section reveal">
+      <h2>Men haqimda</h2>
+      <p>Salom! Men <strong>Zinatdinov Sherzod</strong> — Cyber University, Dasturiy injiniring yo'nalishi, 1-kurs talabasiman. Kelajakda yaxshi dasturchi bo'lish. </p>
+      <ul class="info-list">
+        <li><strong>Guruh:</strong> SWE25-102-B</li>
+        <li><strong>Tug‘ilgan:</strong> 2007-12-22</li>
+        <li><strong>Qiziqish:</strong> Kitoblar, video editing, dasturlash</li>
+      </ul>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="container section reveal">
+      <h2>Skills</h2>
+      <div class="edu-grid">
+        <div class="edu-item">
+          <h3>Hard Skills</h3>
+          <p class="muted">Matematika - Fizika - Dasturlash C++ </p>
+        </div>
+        <div class="edu-item">
+          <h3>Soft Skills</h3>
+          <p class="muted">Muloqot qilish (kommunikatsiya) -  Jamoada ishlash - Tana tili va madaniyat - Stressni boshqarish - Mas'uliyatlilik</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="container section reveal">
+      <h2>Men haqimda</h2>
+      <p class="muted"></p>
+
+      <div class="portfolio-grid" aria-live="polite">
+        <article class="proj-card" tabindex="0" data-title="Stark UI — Neon Dashboard" data-desc="Premium neon UI demo.">
+          <div class="proj-thumb">
+            <!-- blur-up placeholder (data-src can be replaced by real images) -->
+            <img class="lazy blur" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='480'%3E%3Crect width='100%25' height='100%25' fill='%23001622'/%3E%3C/svg%3E"
+                 data-src="stark-ui.jpg" alt="Stark UI thumbnail">
+          </div>
+          <div class="proj-body">
+            <h3>50-sonli maktab bitiruvchilari</h3>
+            <p class="muted">2025-yil Qoraqalpog'iston Respublikasi,Qo'ng'irot tumani,50-sonli maktabni bitirgan.</p>
+            
+          </div>
+        </article>
+
+        <article class="proj-card" tabindex="0" data-title="Motion Poster" data-desc="Looping poster using SVG gradients.">
+          <div class="proj-thumb">
+            <img class="lazy blur" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='480'%3E%3Crect width='100%25' height='100%25' fill='%23001A2B'/%3E%3C/svg%3E"
+                 data-src="motion-poster.jpg" alt="Motion poster">
+          </div>
+          <div class="proj-body">
+            <h3>Rustambek oqiw orayi</h3>
+            <p class="muted">Rustambek o'quv markazida 2-yil davomida tayyorlandi.</p>
+          </div>
+        </article>
+
+        <article class="proj-card" tabindex="0" data-title="Minimal Portfolio" data-desc="Responsive template for creatives.">
+          <div class="proj-thumb">
+            <img class="lazy blur" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='480'%3E%3Crect width='100%25' height='100%25' fill='%2300181E'/%3E%3C/svg%3E"
+                 data-src="minimal-portfolio.jpg" alt="Minimal portfolio">
+          </div>
+          <div class="proj-body">
+            <h3>SWE25-102-guruh</h3>
+            <p class="muted">Hozirda SWE25-102-B guruh talabasi</p>
+            
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container section card reveal contact-premium" aria-label="Aloqa">
+      <h2>Aloqa</h2>
+      <p class="muted">Quyidagi usullardan birini tanlab aloqaga chiqing.</p>
+
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <article class="contact-card">
+            <div class="card-left"><div class="icon phone">📞</div></div>
+            <div class="card-body">
+              <h3>Telegram / Telefon</h3>
+              <p class="muted">Tezkor bog'lanish.</p>
+              <div class="card-row">
+                <button class="chip" data-copy="+998907002217">+998 90 700 22 17</button>
+                <a class="chip ghost" href="https://t.me/shzinatdinov" target="_blank" rel="noopener">Telegram</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <div class="card-left"><div class="icon insta">📷</div></div>
+            <div class="card-body">
+              <h3>Instagram</h3>
+              <p class="muted">Portfolio uchun.</p>
+              <div class="card-row">
+                <a class="chip" href="https://instagram.com/shzinatdinov69" target="_blank" rel="noopener">@shzinatdinov69</a>
+                <button class="chip ghost" data-copy="https://instagram.com/shzinatdinov69">Nusxalash</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <div class="card-left"><div class="icon mail">✉️</div></div>
+            <div class="card-body">
+              <h3>Elektron pochta</h3>
+              <p class="muted">Rasmiy takliflar uchun.</p>
+              <div class="card-row">
+                <a class="chip" href="mailto:shzinatdinov@gmail.com">shzinatdinov@gmail.com</a>
+                <button class="chip ghost" data-copy="shzinatdinov@gmail.com">Nusxalash</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form id="contact-form" class="contact-form" autocomplete="on" novalidate>
+            <div class="form-row">
+              <label class="field"><input id="name" name="name" type="text" placeholder=" " required><span class="label">Ismingiz</span></label>
+              <label class="field"><input id="email" name="email" type="email" placeholder=" " required><span class="label">Email</span></label>
+            </div>
+
+            <label class="field full"><textarea id="message" name="message" rows="5" placeholder=" " required></textarea><span class="label">Xabar matni</span></label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Xabar yuborish</button>
+              <button type="button" id="save-vcard" class="btn ghost">VCard saqlash</button>
+            </div>
+            <p class="form-hint muted"> Diqqat! Xabar yuborish funksiyasi hali tayyor emas! </p>
+          </form>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">© <span id="year"></span> Zinatdinov Sherzod · Premium UI</p>
+    </div>
+  </footer>
+
+  <!-- modal (project preview) -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="Yopish">&times;</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc" class="muted"></p>
+      <div class="modal-preview" id="modal-preview" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Inline JS (small, robust) -->
+  <script>
+  (function(){
+    'use strict';
+
+    // helpers
+    const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+    const toast = $('#toast'), year = document.getElementById('year');
+    const burger = document.getElementById('burger'), nav = document.getElementById('nav');
+    const prefsBtn = document.getElementById('prefsBtn'), prefs = document.getElementById('prefs');
+    const palButtons = Array.from(document.querySelectorAll('.pal'));
+    const speedRange = document.getElementById('speedRange');
+
+    if(year) year.textContent = new Date().getFullYear();
+
+    // burger nav
+    if(burger && nav){
+      burger.addEventListener('click', ()=> {
+        const open = nav.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    // prefs open/close
+    if(prefsBtn && prefs){
+      prefsBtn.addEventListener('click', ()=> {
+        const visible = prefs.getAttribute('aria-hidden') === 'false';
+        prefs.setAttribute('aria-hidden', visible ? 'true' : 'false');
+        prefsBtn.setAttribute('aria-expanded', String(!visible));
+      });
+      // palette
+      palButtons.forEach(b => b.addEventListener('click', ()=> {
+        palButtons.forEach(x=>x.classList.remove('active')); b.classList.add('active');
+        const pal = b.getAttribute('data-pal');
+        applyPalette(pal);
+        localStorage.setItem('sz_palette', pal);
+      }));
+      // speed
+      const savedSpeed = localStorage.getItem('sz_anim_speed') || '420';
+      if(speedRange) { speedRange.value = savedSpeed; applySpeed(savedSpeed); speedRange.addEventListener('input', ()=>{ applySpeed(speedRange.value); localStorage.setItem('sz_anim_speed', speedRange.value); }); }
+      // load saved palette
+      const savedPal = localStorage.getItem('sz_palette') || 'default';
+      const btn = document.querySelector('.pal[data-pal="'+savedPal+'"]');
+      if(btn) { palButtons.forEach(x=>x.classList.remove('active')); btn.classList.add('active'); applyPalette(savedPal); }
+    }
+
+    function applyPalette(name){
+      const root = document.documentElement;
+      if(name === 'warm'){ root.style.setProperty('--accent','#ff8a00'); root.style.setProperty('--accent-2','#ff2d95'); }
+      else if(name === 'cold'){ root.style.setProperty('--accent','#7afcff'); root.style.setProperty('--accent-2','#00a3ff'); }
+      else { root.style.setProperty('--accent','#00e5ff'); root.style.setProperty('--accent-2','#6b6bff'); }
+      showToast('Rang palitrasi qo‘llandi');
+    }
+    function applySpeed(ms){
+      document.documentElement.style.setProperty('--smooth-dur', ms + 'ms');
+      showToast('Animatsiya tezligi o‘zgartirildi');
+    }
+
+    // reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); }, {threshold: .12});
+      reveals.forEach(r=> io.observe(r));
+    } else reveals.forEach(r=> r.classList.add('visible'));
+
+    // toast helper
+    function showToast(msg, ok=true, ms=3000){
+      if(!toast) return;
+      toast.textContent = msg;
+      toast.className = 'toast show ' + (ok ? 'ok' : 'err');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=> toast.classList.remove('show'), ms);
+    }
+    window.showToast = showToast;
+
+    // copy chips
+    document.addEventListener('click', async (e)=>{
+      const btn = e.target.closest('[data-copy]');
+      if(!btn) return;
+      const value = btn.getAttribute('data-copy');
+      if(!value) return;
+      try{
+        await navigator.clipboard.writeText(value);
+        showToast('Nusxalandi: ' + value);
+      }catch(err){
+        // fallback
+        const ta = document.createElement('textarea'); ta.value = value; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); showToast('Nusxalandi: ' + value); }catch(e){ showToast('Nusxalash imkoni yo‘q', false); }
+        ta.remove();
+      }
+    });
+
+    // vCard
+    const vcardBtn = document.getElementById('save-vcard');
+    if(vcardBtn) vcardBtn.addEventListener('click', ()=>{
+      const vcard = ['BEGIN:VCARD','VERSION:3.0','FN:Sherzod Zinatdinov','N:Zinatdinov;Sherzod;;;','TEL;TYPE=cell:+998901234567','EMAIL:sh.zinatdinov@example.com','END:VCARD'].join('\\n');
+      const blob = new Blob([vcard], {type:'text/vcard'}); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'Sherzod-Zinatdinov.vcf'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('VCard yuklab olindi');
+    });
+
+    // contact form (client-side demo; if you have backend, change fetch endpoint in next step)
+    const form = document.getElementById('contact-form');
+    if(form){
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const name = form.name.value.trim(), email = form.email.value.trim(), message = form.message.value.trim();
+        if(!name || !email || !message){ showToast('Iltimos barcha maydonlarni to‘ldiring', false); return; }
+        if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){ showToast('Iltimos to‘g‘ri email kiriting', false); return; }
+        // try server send (optional); default: demo local toast
+        try {
+          const res = await fetch('/api/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, email, message }) });
+          if(res.ok){ showToast('Xabaringiz yuborildi — rahmat! ✅'); form.reset(); } else { showToast('Server xatosi — demo rejimida qabul qilindi', false); }
+        } catch(err) {
+          showToast('Backend yo‘q — demo rejimida qabul qilindi'); form.reset();
+        }
+      });
+    }
+
+    // modal (portfolio preview)
+    const modal = document.getElementById('modal'), modalTitle = document.getElementById('modal-title'), modalDesc = document.getElementById('modal-desc'), modalPreview = document.getElementById('modal-preview');
+    const modalClose = modal && modal.querySelector('.modal-close');
+    function openModal(title, desc, img){
+      if(!modal) return;
+      modalTitle.textContent = title || '';
+      modalDesc.textContent = desc || '';
+      modalPreview.innerHTML = img ? '<img src="'+img+'" alt="'+title+'" style="max-width:100%;border-radius:8px"/>' : '<div class="muted">Preview</div>';
+      modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; (modalClose||modal).focus();
+    }
+    function closeModal(){ if(!modal) return; modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    $$('.proj-card').forEach(card=>{
+      card.addEventListener('click', ()=> {
+        const title = card.dataset.title, desc = card.dataset.desc;
+        const img = card.querySelector('.lazy') && (card.querySelector('.lazy').dataset.src || card.querySelector('.lazy').src);
+        openModal(title, desc, img);
+      });
+      card.addEventListener('keydown', (e)=> { if(e.key==='Enter' || e.key===' ') { e.preventDefault(); card.click(); } });
+    });
+    if(modalClose) modalClose.addEventListener('click', closeModal);
+    if(modal) modal.addEventListener('click', (e)=> { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e)=> { if(e.key === 'Escape' && modal && modal.getAttribute('aria-hidden') === 'false') closeModal(); });
+
+    // lazy load images (blur-up)
+    function lazyLoad(){
+      const imgs = Array.from(document.querySelectorAll('img.lazy'));
+      if('IntersectionObserver' in window){
+        const io = new IntersectionObserver((entries, obs)=> {
+          entries.forEach(ent=>{
+            if(ent.isIntersecting){
+              const img = ent.target;
+              const src = img.dataset.src;
+              if(src){
+                img.onload = ()=> { img.classList.remove('blur'); img.classList.add('loaded'); };
+                img.src = src;
+              }
+              obs.unobserve(img);
+            }
+          });
+        }, { rootMargin:'200px 0px' });
+        imgs.forEach(i=> io.observe(i));
+      } else {
+        imgs.forEach(img => { const s = img.dataset.src; if(s){ img.onload = ()=>{ img.classList.remove('blur'); img.classList.add('loaded'); }; img.src = s; } });
+      }
+    }
+    lazyLoad();
+
+    /* Premium canvas — optimized, smooth, respects reduced-motion */
+    (function canvasInit(){
+      const canvas = document.getElementById('tech-canvas');
+      if(!canvas) return;
+      const ctx = canvas.getContext('2d', {alpha:true});
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ canvas.style.display='none'; return; }
+
+      let DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      function resize(){ DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1)); canvas.width = Math.floor(innerWidth * DPR); canvas.height = Math.floor(innerHeight * DPR); canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px'; ctx.setTransform(DPR,0,0,DPR,0,0); }
+      resize(); window.addEventListener('resize', ()=>{ resize(); initNodes(); });
+
+      const layers = []; const LAYERS = 3;
+      let mouse = {x:innerWidth/2, y:innerHeight/2, down:false};
+      function rand(min,max){ return Math.random()*(max-min)+min; }
+      function makeNode(x,y,layer){ return { x,y, vx:rand(-0.2,0.2), vy:rand(-0.2,0.2), r:rand(1.2,3.6)*(1+layer*0.18), t:rand(0,Math.PI*2) }; }
+
+      function initNodes(){
+        layers.length = 0;
+        for(let L=0; L<LAYERS; L++){
+          const area = innerWidth * innerHeight;
+          const count = Math.max(8, Math.floor(area / (120000/(L+1))) + L*3);
+          const nodes = [];
+          for(let i=0;i<count;i++) nodes.push(makeNode(rand(0,innerWidth), rand(0,innerHeight), L));
+          layers.push({ nodes, depth:0.14 + L*0.28, maxDist: 120 + L*60 });
+        }
+      }
+      initNodes();
+
+      addEventListener('pointermove', (e)=>{ mouse.x = e.clientX; mouse.y = e.clientY; });
+      addEventListener('pointerdown', ()=> mouse.down = true);
+      addEventListener('pointerup', ()=> mouse.down = false);
+
+      let last = performance.now();
+      function loop(now){
+        const dt = Math.min(40, now - last); last = now;
+        ctx.clearRect(0,0,innerWidth,innerHeight);
+        // base
+        ctx.fillStyle = 'rgba(1,6,12,0.28)'; ctx.fillRect(0,0,innerWidth,innerHeight);
+        // grid
+        drawGrid(now);
+
+        layers.forEach((layer,L)=>{
+          ctx.save();
+          const parX = (mouse.x - innerWidth/2)*(layer.depth*0.012);
+          const parY = (mouse.y - innerHeight/2)*(layer.depth*0.012);
+          ctx.translate(parX, parY);
+
+          // update nodes
+          for(let i=0;i<layer.nodes.length;i++){
+            const n = layer.nodes[i];
+            n.t += 0.004*(1+L*0.4);
+            n.x += n.vx + Math.sin(n.t + i*0.01)*0.04;
+            n.y += n.vy + Math.cos(n.t + i*0.01)*0.04;
+
+            const dx = n.x - mouse.x, dy = n.y - mouse.y; const d = Math.hypot(dx,dy)+0.001;
+            const radius = 160 + L*40;
+            if(d < radius){
+              const pull = (1 - d / radius) * (mouse.down ? 0.6 : 0.16);
+              n.vx += (-dx / d) * pull * 0.03;
+              n.vy += (-dy / d) * pull * 0.03;
+            }
+            n.vx *= 0.986; n.vy *= 0.986;
+            if(n.x < -40) n.x = innerWidth + 40; if(n.x > innerWidth + 40) n.x = -40;
+            if(n.y < -40) n.y = innerHeight + 40; if(n.y > innerHeight + 40) n.y = -40;
+          }
+
+          // draw connections (smooth)
+          ctx.lineCap = 'round';
+          for(let i=0;i<layer.nodes.length;i++){
+            const a = layer.nodes[i];
+            for(let j=i+1;j<layer.nodes.length;j++){
+              const b = layer.nodes[j];
+              const dx = a.x - b.x, dy = a.y - b.y; const dist = Math.hypot(dx,dy);
+              if(dist < layer.maxDist){
+                const alpha = (1 - dist / layer.maxDist) * 0.55 * (0.7 - L*0.12);
+                ctx.strokeStyle = `rgba(0,229,255,${alpha.toFixed(3)})`;
+                ctx.lineWidth = Math.max(0.3, (1.1 - (dist/layer.maxDist))*1.1);
+                const mx = (a.x + b.x)/2, my = (a.y + b.y)/2;
+                const ox = (b.y - a.y) * 0.06 * (1 - dist / layer.maxDist);
+                const oy = (a.x - b.x) * 0.06 * (1 - dist / layer.maxDist);
+                ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.quadraticCurveTo(mx+ox,my+oy,b.x,b.y); ctx.stroke();
+              }
+            }
+          }
+
+          // draw glows
+          for(const n of layer.nodes){
+            const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r*10);
+            g.addColorStop(0, `rgba(0,229,255,${0.16 - L*0.03})`);
+            g.addColorStop(0.5, `rgba(107,107,255,${0.04 - L*0.01})`);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, n.r*6, 0, Math.PI*2); ctx.fill();
+          }
+
+          ctx.restore();
+        });
+
+        // scan band
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const t = now * 0.0009;
+        const scanY = innerHeight * 0.12 + Math.sin(t * 1.4) * 36;
+        ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(innerWidth, scanY + Math.cos(t * 1.3) * 18);
+        ctx.strokeStyle = 'rgba(107,107,255,0.03)'; ctx.lineWidth = 150; ctx.stroke();
+        ctx.restore();
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      function drawGrid(now){
+        ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.012)';
+        const spacing = 86, offset = Math.sin(now*0.0002)*18;
+        for(let x=-spacing;x<innerWidth+spacing;x+=spacing){ ctx.beginPath(); ctx.moveTo(x+(offset*0.2),-20); ctx.lineTo(x-(offset*0.2),innerHeight+20); ctx.stroke(); }
+        for(let y=-spacing;y<innerHeight+spacing;y+=spacing){ ctx.beginPath(); ctx.moveTo(-20,y+(offset*0.1)); ctx.lineTo(innerWidth+20,y-(offset*0.1)); ctx.stroke(); }
+        ctx.restore();
+      }
+
+    })();
+
+  })();
+  </script>
+</body>
+</html>
